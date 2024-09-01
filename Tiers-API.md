@@ -1,0 +1,94 @@
+The API has 3 routes:
+- `/tiers/all`
+- `/tiers/profile/:uuid`
+- `/tiers/search_profile/:name`
+
+All routes return JSON objects.
+
+## Routes
+
+### `/tiers/profile/:uuid`
+
+The `uuid` parameter is a v4 UUID **without dashes**.
+
+This route either returns a 404 without content if there is no matching record, or a 200 with a [`Ranking`](#ranking) object.
+
+### `/tiers/search_profile/:name`
+
+The `name` parameter is the queried player's Minecraft username.
+
+This route either returns a 404 without content if there is no matching record, or a 200 with a [`Ranking`](#ranking) object.
+
+### `/tiers/all`
+
+> [!NOTE]
+> This route does not exist in the upstream mctiers.com api.
+
+This route returns an object with two fields:
+- `rankings`: an array of [`Ranking`](#ranking) objects, containing all recently queried rankings or all of them if your database is small enough.
+- `unknown`: an array of UUID's (serialized as strings) of recently queried players that were not found in the tierlist. This exists to avoid spamming the api with requests of players that do not have a ranking
+
+Ideally, this route should always return 200.
+
+<details>
+<summary>Example response</summary>
+
+```json5
+{
+  "rankings": [
+    {
+      "uuid": "6553509f66d34041875f164236e42e84",
+      "name": "uku3lig",
+      // ...
+    }
+  ],
+  "unknown": ["0123456789abcdef0123456789abcdef"]
+}
+```
+</details>
+
+## Objects
+
+### Ranking
+
+> [!NOTE]
+> This object is identical to the ranking object returned by the mctiers.com API. If you're querying them, you can return these objects as-is.
+
+```json5
+{
+  // The player's UUID.
+  "uuid": "d219c8eed32e4da2b22e0aa69d36c88a",
+  // The player's Minecraft username.
+  "name": "Marlowww",
+  // The player's region.
+  "region": "NA",
+  // The player's points, calculated from their tier in each gamemode. Higher is better.
+  "points": 268,
+  // The player's overall rank in points.
+  "overall": 2,
+
+  // The player's tier rankings.
+  // The key of each object is the gamemode, there are 7 of them: vanilla, smp, sword, pot, neth_pot, uhc, axe.
+  "rankings": { 
+    "vanilla": {
+      "tier": 2, // The tier itself, ranges from 1-5. Lower is better.
+      "pos": 0, // 0 for a high tier, 1 for a low tier.
+      "peak_tier": 1, // Same as tier, can be null.
+      "peak_pos": 0, // Same as pos, can be null.
+      "attained": 1722570158, // Instant when the tier was attained, in seconds since unix epoch.
+      "retired": false // Whether or not the player is retired.
+    },
+    // ...
+  },
+
+  // The player's badges. Currently not displayed anywhere on the website.
+  // Each object only has title and desc.
+  "badges": [
+    {
+      "title": "Holding The Crown",
+      "desc": "T1 category of 1 gamemode for 30 days or more"
+    },
+    // ...
+  ]
+}
+```
