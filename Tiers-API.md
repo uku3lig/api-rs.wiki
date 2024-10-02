@@ -94,8 +94,8 @@ Setting `fetch_unknown` mostly depends on your database size. If you judge that 
     "vanilla": {
       "tier": 2, // The tier itself, ranges from 1-5. Lower is better.
       "pos": 0, // 0 for a high tier, 1 for a low tier.
-      "peak_tier": 1, // Same as tier, can be null.
-      "peak_pos": 0, // Same as pos, can be null.
+      "peak_tier": 1, // Same as tier, can safely be null.
+      "peak_pos": 0, // Same as pos, can safely be null.
       "attained": 1722570158, // Instant when the tier was attained, in seconds since unix epoch.
       "retired": false // Whether or not the player is retired.
     },
@@ -104,6 +104,7 @@ Setting `fetch_unknown` mostly depends on your database size. If you judge that 
 
   // The player's badges. Currently not displayed anywhere on the website.
   // Each object only has title and desc.
+  // Can safely be left empty if not needed.
   "badges": [
     {
       "title": "Holding The Crown",
