@@ -24,14 +24,19 @@ This route either returns a 404 without content if there is no matching record, 
 > [!NOTE]
 > This route does not exist in the upstream mctiers.com api.
 
-This route returns an object with two fields:
-- `rankings`: an array of [`Ranking`](#ranking) objects, containing all recently queried rankings or all of them if your database is small enough.
-- `unknown`: an array of UUID's (serialized as strings) of recently queried players that were not found in the tierlist. This exists to avoid spamming the api with requests of players that do not have a ranking
+This route returns an object with three fields:
+- `rankings`: an array of [`Ranking`](#ranking) objects, containing all recently queried rankings or all of them if your database is small enough,
+- `unknown`: an array of UUID's (serialized as strings) of recently queried players that were not found in the tierlist. This exists to avoid spamming the api with requests of players that do not have a ranking,
+- `fetch_unknown`: a boolean value indicating whether the mod should request tiers for unknown players. see following paragraph.
 
 Ideally, this route should always return 200.
 
+#### `fetch_unknown`
+
+Setting `fetch_unknown` mostly depends on your database size. If you judge that your row count is low enough (such as if you have less than 500 users in your database for example), you can set `fetch_unknown` to `false`. This will prevent the client from sending any requests for players that are not found in its internal cache; just make sure you do return *all* the players you have information on in the `rankings` field.
+
 <details>
-<summary>Example response</summary>
+<summary>Example responses</summary>
 
 ```json5
 {
@@ -42,7 +47,23 @@ Ideally, this route should always return 200.
       // ...
     }
   ],
-  "unknown": ["0123456789abcdef0123456789abcdef"]
+  "unknown": ["0123456789abcdef0123456789abcdef"],
+  "fetch_unknown": true
+}
+```
+
+```json5
+{
+  "rankings": [
+    {
+      "uuid": "6553509f66d34041875f164236e42e84",
+      "name": "uku3lig",
+      // ...
+    }
+  ],
+  // here we intentionally keep unknown empty and set fetch_unknown to false because rankings already has all the players in the database
+  "unknown": [],
+  "fetch_unknown": false
 }
 ```
 </details>
