@@ -1,25 +1,25 @@
 The API has 3 routes:
-- `/tiers/all`
-- `/tiers/profile/:uuid`
-- `/tiers/search_profile/:name`
+- `/all`
+- `/profile/:uuid`
+- `/search_profile/:name`
 
-All routes return JSON objects.
+All routes return JSON objects. The base URL for my public instance is `https://api.uku3lig.net/tiers`.
 
 ## Routes
 
-### `/tiers/profile/:uuid`
+### `/profile/:uuid`
 
 The `uuid` parameter is a v4 UUID **without dashes**.
 
 This route either returns a 404 without content if there is no matching record, or a 200 with a [`Ranking`](#ranking) object.
 
-### `/tiers/search_profile/:name`
+### `/search_profile/:name`
 
 The `name` parameter is the queried player's Minecraft username.
 
 This route either returns a 404 without content if there is no matching record, or a 200 with a [`Ranking`](#ranking) object.
 
-### `/tiers/all`
+### `/all`
 
 > [!NOTE]
 > This route does not exist in the upstream mctiers.com api.
