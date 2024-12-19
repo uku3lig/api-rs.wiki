@@ -1,11 +1,21 @@
 The API has 3 routes:
-- `/all`
+- `/tierlists`
 - `/profile/:uuid`
 - `/search_profile/:name`
+- `/all` (not available on mctiers)
 
 All routes return JSON objects. The base URL for my public instance is `https://api.uku3lig.net/tiers`.
 
 ## Routes
+
+### `/tierlists`
+
+Returns a JSON object of all the gamemodes available via the API. The keys of this object are equal to the keys of the `rankings` object in a [`Ranking`](#ranking).
+
+The values are objects containing the following:
+1. `title`: Fancy, capitalized name of the gamemode;
+2. `info_text`: Markdown string containing info about the gamemode, see [example](https://mctiers.com/ranking/axe/info);
+3. `kit_image`: A direct link to an image showing an example kit for that gamemode.
 
 ### `/profile/:uuid`
 
