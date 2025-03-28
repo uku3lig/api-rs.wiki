@@ -4,7 +4,7 @@ The API has 3 routes:
 - `/search_profile/:name`
 - `/all` (not available on mctiers)
 
-All routes return JSON objects. The base URL for my public instance is `https://api.uku3lig.net/tiers`.
+All routes return JSON objects. The base URL for my public instance is `https://api.uku3lig.net/tiers/`, the base URL for MCTiers is `https://mctiers.com/api/`.
 
 ## Routes
 
