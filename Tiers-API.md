@@ -1,5 +1,6 @@
 > [!NOTE]
-> **MCTiers now has API docs at https://mctiers.com/docs**
+> # MCTiers now has API docs at https://mctiers.com/docs
+> ## The following document is obsolete, api.uku3lig.net/tiers will disappear soon
 
 ---
 
